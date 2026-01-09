@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode - Warm off-white background */
+    --background: 30 5% 98%; /* #FAFAF9 */
+    --foreground: 240 5% 11%; /* #1C1C1E */
+    --card: 0 0% 100%;
+    --card-foreground: 240 5% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 5% 11%;
+    
+    /* Primary Blue - #0066FF */
+    --primary: 215 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary Purple - #7C3AED */
+    --secondary: 258 90% 58%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Success Green - #10B981 */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning Amber - #F59E0B */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Error Red - #EF4444 */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --muted: 30 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 215 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 215 100% 50%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Dark Mode - Deep navy base */
+    --background: 218 25% 8%; /* #0F1419 */
+    --foreground: 240 10% 91%; /* #E8E8EA */
+    --card: 217 23% 11%; /* #1A1F29 */
+    --card-foreground: 240 10% 91%;
+    --popover: 217 23% 11%;
+    --popover-foreground: 240 10% 91%;
+    
+    /* Primary Blue - #0066FF */
+    --primary: 215 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary Purple - #7C3AED */
+    --secondary: 258 90% 58%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Success Green - #10B981 */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning Amber - #F59E0B */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Error Red - #EF4444 */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --muted: 217 23% 15%;
+    --muted-foreground: 240 5% 64%;
+    --accent: 215 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    
+    --border: 217 23% 20%;
+    --input: 217 23% 20%;
+    --ring: 215 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 300;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 700;
+  }
+  
+  code, pre, .monospace {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Subtle noise texture for large empty areas */
+  .noise-texture {
+    position: relative;
+  }
+  
+  .noise-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' /%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+}
